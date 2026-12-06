@@ -5,7 +5,7 @@ description = ""
 draft = true
 tags = []
 title = 'Bảng giá lắp đặt điện gia dụng'
-unlisted = false
+unlisted = true
 +++
 
 > **Đơn vị: VNĐ** · Giá áp dụng cho công việc trong điều kiện tiêu chuẩn.  

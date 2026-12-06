@@ -10,9 +10,10 @@
 	--color-muted: #5f5f5a;
 	--color-primary: #1a8fe3;
 	--color-primary-contrast: #fff;
-	--color-selection: rgb(26 143 227 / 0.22);
+	--color-selection: rgba(26, 143, 227, 0.22);
 
-	/* Dark palette, picked automatically via light-dark() below */
+	/* Dark palette values, applied by the prefers-color-scheme block below.
+	   Listed here so the tokens stay discoverable in one place. */
 	--color-dark-dark: #ececea;
 	--color-light-dark: #14151a;
 	--color-surface-dark: #1c1e24;
@@ -20,51 +21,71 @@
 	--color-muted-dark: #9a9a96;
 	--color-primary-dark: #6cb8f5;
 
+	/* Resolved tokens. Light values are the default so that engines without
+	   `prefers-color-scheme` support (older e-reader browsers) still get a
+	   complete, readable palette instead of invalid properties. */
+	--color-text: var(--color-dark);
+	--color-bg: var(--color-light);
+	--color-surface-r: var(--color-surface);
+	--color-border-r: var(--color-border);
+	--color-muted-r: var(--color-muted);
+	--color-primary-r: var(--color-primary);
+
 	--size: 1.2rem;
 	--spacing: calc(var(--size) * 2.4);
 	--radius-sm: 0.4rem;
 	--radius-md: 0.8rem;
 	--radius-lg: 1.2rem;
 	--tap-target: 4.4rem;
-	scroll-behavior: smooth;
 }
 
-/* Resolve each token to a light/dark pair once, so the rest of the
-   file just uses --color-* and never thinks about theme again. */
-:root {
-	--color-text: light-dark(var(--color-dark), var(--color-dark-dark));
-	--color-bg: light-dark(var(--color-light), var(--color-light-dark));
-	--color-surface-r: light-dark(var(--color-surface), var(--color-surface-dark));
-	--color-border-r: light-dark(var(--color-border), var(--color-border-dark));
-	--color-muted-r: light-dark(var(--color-muted), var(--color-muted-dark));
-	--color-primary-r: light-dark(var(--color-primary), var(--color-primary-dark));
+/* Dark theme. A plain media query instead of light-dark() so the palette
+   works on engines that predate the light-dark() function. */
+@media (prefers-color-scheme: dark) {
+	:root {
+		--color-selection: rgba(108, 184, 245, 0.22);
+		--color-text: var(--color-dark-dark);
+		--color-bg: var(--color-light-dark);
+		--color-surface-r: var(--color-surface-dark);
+		--color-border-r: var(--color-border-dark);
+		--color-muted-r: var(--color-muted-dark);
+		--color-primary-r: var(--color-primary-dark);
+	}
 }
 
-*, *::before, *::after {
+*,
+*::before,
+*::after {
 	box-sizing: border-box;
 }
 
 html {
 	background: var(--color-bg);
-	/* Keeps layout from jumping when a page's content grows past viewport height */
+	/* Keeps layout from jumping when a page's content grows past viewport height.
+	   Ignored by engines that do not implement it (no visual regression). */
 	scrollbar-gutter: stable;
 }
 
 body {
-	background:
-		radial-gradient(circle at top, rgb(26 143 227 / 0.04), transparent 30%),
-		var(--color-bg);
+	/* Flat background: a viewport-wide gradient forces a full repaint on
+	   every page load, which is costly on E Ink panels. */
+	background: var(--color-bg);
 	color: var(--color-text);
+	/* Fluid sizing with static fallbacks: engines that do not understand
+	   clamp() keep the preceding declaration instead of dropping both. */
+	padding: 2rem;
 	padding: clamp(2rem, 3vw, 4rem);
 	font-family: Georgia, "Times New Roman", Times, serif;
 	/* Fluid type: scales with viewport but stays readable at any zoom level */
+	font-size: 1.8rem;
 	font-size: clamp(1.7rem, 1.5rem + 0.4vw, 1.9rem);
 	line-height: 1.65;
 	min-height: 80vh;
 	max-width: 1600px;
 	margin: 0 auto;
 	word-wrap: break-word;
-	text-wrap: pretty; /* avoids single-word orphan lines */
+	overflow-wrap: break-word;
+	text-wrap: pretty; /* avoids single-word orphan lines (ignored if unsupported) */
 	text-rendering: optimizeLegibility;
 	-webkit-font-smoothing: antialiased;
 }
@@ -75,14 +96,18 @@ body {
 }
 
 /* Native form controls (checkboxes, radios, range) pick up your brand color for free */
-input, select, textarea {
+input,
+select,
+textarea {
 	accent-color: var(--color-primary-r);
 }
 
 header,
 main,
 footer {
-	max-width: 70ch;
+	max-width: 70ch; /* keeps line length in the 65-80 character range */
+	margin-left: auto;
+	margin-right: auto;
 	margin-inline: auto;
 }
 
@@ -96,6 +121,8 @@ a.blog-tags {
 	align-items: center;
 	min-height: var(--tap-target);
 	margin-right: calc(var(--spacing) / 2);
+	padding-left: 0.1em;
+	padding-right: 0.1em;
 	padding-inline: 0.1em;
 }
 a.blog-tags {
@@ -123,6 +150,31 @@ a:hover {
 	text-decoration-thickness: 0.4ex;
 }
 
+/* Focus styles. The :focus rule is the fallback for engines that do not
+   implement :focus-visible; the :focus:not(:focus-visible) rule removes it
+   again for pointer users on engines that do. */
+a:focus,
+button:focus,
+input:focus,
+select:focus,
+textarea:focus,
+summary:focus,
+[tabindex]:focus {
+	outline: 2px solid var(--color-primary-r);
+	outline-offset: 0.25rem;
+	border-radius: var(--radius-sm);
+}
+
+a:focus:not(:focus-visible),
+button:focus:not(:focus-visible),
+input:focus:not(:focus-visible),
+select:focus:not(:focus-visible),
+textarea:focus:not(:focus-visible),
+summary:focus:not(:focus-visible),
+[tabindex]:focus:not(:focus-visible) {
+	outline: none;
+}
+
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
@@ -136,14 +188,17 @@ summary:focus-visible,
 }
 
 a:focus-visible {
-	background-color: rgb(26 143 227 / 0.08);
+	background-color: rgba(26, 143, 227, 0.08);
 }
 
 img {
 	display: block;
 	max-width: 100%;
+	margin-top: calc(var(--spacing) / 2);
+	margin-bottom: calc(var(--spacing) / 2);
 	margin-block: calc(var(--spacing) / 2);
-	pointer-events: none;
+	/* pointer-events intentionally left enabled so touch e-readers can
+	   long-press to zoom or save an image. */
 	border-radius: var(--radius-md);
 }
 
@@ -156,38 +211,60 @@ figure.rounded img {
 	border-radius: var(--radius-lg);
 }
 
-h1, h2, h3, h4 {
+h1,
+h2,
+h3,
+h4 {
 	font-weight: 700;
 	line-height: 1.3;
 	text-wrap: balance; /* keeps headings from wrapping to one dangling word */
 }
 
-h1 { font-size: calc(var(--size) * 4.2); }
-h2 { font-size: calc(var(--size) * 3.4); }
-h3 { font-size: calc(var(--size) * 2.6); }
-h4 { font-size: calc(var(--size) * 1.8); }
+h1 {
+	font-size: calc(var(--size) * 4.2);
+}
+h2 {
+	font-size: calc(var(--size) * 3.4);
+}
+h3 {
+	font-size: calc(var(--size) * 2.6);
+}
+h4 {
+	font-size: calc(var(--size) * 1.8);
+}
 
-ul, ol {
+ul,
+ol {
+	margin-top: 0;
+	margin-bottom: 0;
 	margin-block: 0;
+	padding-left: var(--spacing);
 	padding-inline-start: var(--spacing);
 }
 li + li {
 	margin-block-start: var(--spacing);
+	margin-top: var(--spacing);
 }
 
 .phone-cooler-post li.task-list-item {
 	display: flex;
 	align-items: flex-start;
+	/* Margin fallback for engines without flex `gap` support */
 	gap: 0.8rem;
 	list-style: none;
 	padding-inline-start: 0;
+	padding-left: 0;
 }
 
 .phone-cooler-post li.task-list-item > input[type="checkbox"] {
 	flex: 0 0 auto;
+	margin-right: 0.8rem;
+	width: 1.2em;
+	height: 1.2em;
 	inline-size: 1.2em;
 	block-size: 1.2em;
 	margin-block-start: 0.2em;
+	margin-top: 0.2em;
 }
 
 .phone-cooler-post li.task-list-item > p {
@@ -195,23 +272,43 @@ li + li {
 }
 
 blockquote {
+	padding-left: var(--spacing);
 	padding-inline-start: var(--spacing);
+	border-left: 0.2em solid var(--color-primary-r);
 	border-inline-start: 0.2em solid var(--color-primary-r);
 	font-style: italic;
 	max-width: 50ch;
 	color: var(--color-muted-r);
 }
 
-h1, h2, h3, h4, blockquote {
+h1,
+h2,
+h3,
+h4,
+blockquote {
+	margin-bottom: calc(var(--spacing) / 2);
 	margin-block-end: calc(var(--spacing) / 2);
 }
-h1 + *, h2 + *, h3 + *, h4 + * {
+h1 + *,
+h2 + *,
+h3 + *,
+h4 + * {
+	margin-top: calc(var(--spacing) / 3);
 	margin-block-start: calc(var(--spacing) / 3);
 }
-h1 + h2, h1 + h3, h1 + h4,
-h2 + h2, h2 + h3, h2 + h4,
-h3 + h2, h3 + h3, h3 + h4,
-h4 + h2, h4 + h3, h4 + h4 {
+h1 + h2,
+h1 + h3,
+h1 + h4,
+h2 + h2,
+h2 + h3,
+h2 + h4,
+h3 + h2,
+h3 + h3,
+h3 + h4,
+h4 + h2,
+h4 + h3,
+h4 + h4 {
+	margin-top: calc(var(--spacing) * 2);
 	margin-block-start: calc(var(--spacing) * 2);
 }
 
@@ -271,7 +368,9 @@ table {
 	border: 1px solid var(--color-border-r);
 	background: var(--color-bg);
 }
-table, th, td {
+table,
+th,
+td {
 	border: 1px solid var(--color-border-r);
 	padding: calc(var(--spacing) / 2);
 }
@@ -280,6 +379,32 @@ th {
 }
 td {
 	vertical-align: top;
+}
+
+/* Wide tables scroll inside their own region instead of pushing the page
+   sideways. The wrapper comes from layouts/_markup/render-table.html.
+   tabindex makes the region reachable by keyboard for scrolling. */
+.table-scroll {
+	max-width: 100%;
+	overflow-x: auto;
+	-webkit-overflow-scrolling: touch;
+	margin-block: var(--spacing);
+	margin-top: var(--spacing);
+	margin-bottom: var(--spacing);
+}
+.table-scroll:focus {
+	outline: 2px solid var(--color-primary-r);
+	outline-offset: 0.25rem;
+}
+.table-scroll:focus:not(:focus-visible) {
+	outline: none;
+}
+.table-scroll:focus-visible {
+	outline: 2px solid var(--color-primary-r);
+	outline-offset: 0.25rem;
+}
+.table-scroll > table {
+	margin: 0;
 }
 
 .disabled {
@@ -291,7 +416,11 @@ td {
 @media screen and (min-width: 600px) {
 	ul.blog-posts li {
 		flex-direction: row;
-		column-gap: calc(var(--spacing) / 2);
+	}
+	/* Spacing between date and title; a margin instead of flex `gap` so it
+	   also works on engines without gap support. */
+	ul.blog-posts li span {
+		margin-right: calc(var(--spacing) / 2);
 	}
 }
 
@@ -323,10 +452,50 @@ td {
 }
 
 figure {
+	margin-left: 0;
+	margin-right: 0;
 	margin-inline: 0;
 }
 
+/* <picture> is an inline wrapper by default; make it a block box so the
+   contained <img> flows the same way it does without the wrapper. */
+picture {
+	display: block;
+}
+
+/* Static table of contents rendered for long posts (layouts/single.html).
+   Markup is plain HTML emitted by Hugo, so it needs no JavaScript. */
+nav.post-toc {
+	border: 1px solid var(--color-border-r);
+	border-radius: var(--radius-md);
+	background: var(--color-surface-r);
+	padding: var(--spacing);
+	margin-bottom: var(--spacing);
+}
+nav.post-toc .post-toc-title {
+	font-weight: 700;
+	margin-bottom: calc(var(--spacing) / 2);
+}
+nav.post-toc ul {
+	list-style: none;
+	margin: 0;
+	padding-left: 0;
+}
+nav.post-toc ul ul {
+	padding-left: var(--spacing);
+}
+nav.post-toc li + li {
+	margin-top: calc(var(--spacing) / 2);
+}
+nav.post-toc a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 3.2rem;
+	margin-right: 0;
+}
+
 figcaption > p {
+	margin-top: calc(var(--spacing) / 3);
 	margin-block-start: calc(var(--spacing) / 3);
 	text-align: center;
 	font-style: italic;
@@ -339,7 +508,37 @@ figcaption > p {
 	}
 	nav a,
 	a.blog-tags {
-		min-height: 3.6rem;
+		min-height: 4rem;
+	}
+	/* Scale headings down so long titles do not overflow a 320px viewport */
+	h1 {
+		font-size: calc(var(--size) * 3.2);
+	}
+	h2 {
+		font-size: calc(var(--size) * 2.8);
+	}
+	h3 {
+		font-size: calc(var(--size) * 2.2);
+	}
+	h4 {
+		font-size: calc(var(--size) * 1.7);
+	}
+	.title .site-title {
+		font-size: calc(var(--size) * 2.8);
+	}
+}
+
+/* 320x240 and similar very small viewports */
+@media (max-width: 360px) {
+	body {
+		padding: 1.2rem;
+		font-size: 1.7rem;
+	}
+	h1 {
+		font-size: calc(var(--size) * 2.8);
+	}
+	.title .site-title {
+		font-size: calc(var(--size) * 2.4);
 	}
 }
 
@@ -357,30 +556,119 @@ figcaption > p {
 }
 
 @media (prefers-reduced-motion: reduce) {
-	*, *::before, *::after {
-		animation-duration: 0.01ms !important;
-		animation-iteration-count: 1 !important;
-		scroll-behavior: auto !important;
-		transition-duration: 0.01ms !important;
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms;
+		animation-iteration-count: 1;
+		scroll-behavior: auto;
+		transition-duration: 0.01ms;
 	}
 }
 
 @media print {
+	@page {
+		size: auto;
+		margin: 1in;
+	}
+
+	* {
+		box-sizing: border-box;
+		-webkit-print-color-adjust: exact;
+		print-color-adjust: exact;
+	}
+
+	html,
 	body {
+		width: auto;
 		max-width: none;
+		margin: 0;
 		padding: 0;
-		background: none;
+		background: #fff;
 		color: #000;
+		font-family: "Times New Roman", Times, serif;
+		font-size: 12pt;
+		line-height: 1.5;
 	}
+
+	body {
+		orphans: 3;
+		widows: 3;
+	}
+
+	h1,
+	h2,
+	h3,
+	h4 {
+		color: #000;
+		break-after: avoid-page;
+		page-break-after: avoid;
+	}
+
+	p {
+		orphans: 3;
+		widows: 3;
+	}
+
 	a {
+		color: #000;
 		text-decoration: underline;
+		overflow-wrap: anywhere;
 	}
+
 	a[href^="http"]::after {
 		content: " (" attr(href) ")";
-		font-size: 0.8em;
-		color: #555;
+		font-size: 8pt;
+		font-weight: normal;
+		color: #000;
+		overflow-wrap: anywhere;
 	}
-	.skip-link, nav {
+
+	img,
+	svg,
+	table,
+	pre,
+	blockquote {
+		break-inside: avoid;
+		page-break-inside: avoid;
+	}
+
+	table {
+		width: 100%;
+		border-collapse: collapse;
+	}
+
+	thead {
+		display: table-header-group;
+	}
+
+	tfoot {
+		display: table-footer-group;
+	}
+
+	tr {
+		break-inside: avoid;
+		page-break-inside: avoid;
+	}
+
+	pre,
+	code {
+		white-space: pre-wrap;
+		overflow-wrap: anywhere;
+	}
+
+	hr {
+		border: 0;
+		border-top: 1px solid #999;
+	}
+
+	.skip-link,
+	nav,
+	.no-print,
+	button,
+	video,
+	audio,
+	[aria-hidden="true"] {
 		display: none;
 	}
 }

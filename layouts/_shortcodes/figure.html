@@ -30,14 +30,26 @@ Renders a figure element with optional image, caption, and link.
 
   {{- $u := urls.Parse (.Get "src") -}}
   {{- $src := $u.String -}}
+  {{- $webp := "" -}}
   {{- if not $u.IsAbs -}}
     {{- with or (.Page.Resources.Get $u.Path) (resources.Get $u.Path) -}}
       {{- $src = .RelPermalink -}}
     {{- else -}}
     {{- $src = $u.Path | relURL -}}
+    {{- /* Progressive enhancement for legacy e-reader browsers (older WebKit
+           builds on Kindle, Kobo and PocketBook decode JPEG but not WebP):
+           serve the .jpeg sibling as the default source and let <picture>
+           upgrade to WebP where the engine understands it. */}}
+    {{- $jpeg := replaceRE `\.webp$` ".jpeg" $src -}}
+    {{- if and (ne $jpeg $src) (fileExists (printf "static%s" $jpeg)) -}}
+      {{- $webp = $src -}}
+      {{- $src = $jpeg -}}
+    {{- end -}}
     {{- end -}}
   {{- end -}}
 
+  <picture>
+    {{- with $webp }}<source type="image/webp" srcset="{{ . }}">{{ end }}
   <img src="{{ $src }}"
     {{- if or (.Get "alt") (.Get "caption") }}
     alt="{{ with .Get "alt" }}{{ . }}{{ else }}{{ .Get "caption" | markdownify| plainify }}{{ end }}"
@@ -48,6 +60,7 @@ Renders a figure element with optional image, caption, and link.
     decoding="{{ default "async" (.Get "decoding") }}"
     {{- with .Get "fetchpriority" }} fetchpriority="{{ . }}"{{ end -}}
   ><!-- Closing img tag -->
+  </picture>
   {{- if .Get "link" }}</a>{{ end -}}
   {{- if or (or (.Get "title") (.Get "caption")) (.Get "attr") -}}
     <figcaption>

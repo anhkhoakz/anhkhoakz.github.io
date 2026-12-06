@@ -1,0 +1,36 @@
+{{- /* Wraps Markdown tables in a keyboard-focusable horizontal scroll region
+       so wide tables do not force the whole page to scroll sideways on
+       narrow viewports (320px e-readers, phones in portrait).
+
+       Rebuilds the GFM table from THead/TBody (Hugo does not expose the
+       raw table markup) with the same alignment attributes Goldmark emits.
+
+       tabindex="0" lets keyboard users scroll the region; without JS the
+       wrapper is still a plain overflow container, so the enhancement is
+       purely presentational and safe on legacy browsers. */ -}}
+<div class="table-scroll" tabindex="0">
+<table>
+{{- with .THead }}
+	<thead>
+	{{- range . }}
+		<tr>
+		{{- range . }}
+			<th{{ with .Alignment }} style="text-align: {{ . }}"{{ end }}>{{ .Text }}</th>
+		{{- end }}
+		</tr>
+	{{- end }}
+	</thead>
+{{- end }}
+{{- with .TBody }}
+	<tbody>
+	{{- range . }}
+		<tr>
+		{{- range . }}
+			<td{{ with .Alignment }} style="text-align: {{ . }}"{{ end }}>{{ .Text }}</td>
+		{{- end }}
+		</tr>
+	{{- end }}
+	</tbody>
+{{- end }}
+</table>
+</div>

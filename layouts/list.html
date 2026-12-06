@@ -5,7 +5,7 @@
     <div class="section-intro">{{ . }}</div>
     {{ end }}
     {{ if .Data.Singular }}
-    <h3 class="blog-filter">{{ i18n "filtering-for" }} "{{ .Title }}"</h3>
+    <h2 class="blog-filter">{{ i18n "filtering-for" }} "{{ .Title }}"</h2>
     {{ end }}
 
     {{ if .Pages }}

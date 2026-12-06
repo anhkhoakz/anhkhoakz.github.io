@@ -4,13 +4,13 @@ title = "Docs"
 weight = 5
 +++
 
-# Machine-readable resources
+## Machine-readable resources
 
 This site is static, public and read-only.
 Everything below is a plain `GET` with no authentication,
 designed so people, crawlers and automated agents can work with it.
 
-## Discovery
+### Discovery
 
 | Relation | URL | Notes |
 | --- | --- | --- |
@@ -29,7 +29,7 @@ Link: </.well-known/api-catalog>; rel="api-catalog"; type="application/linkset+j
       </llms.txt>; rel="describedby"; type="text/plain"
 ```
 
-## Content endpoints
+### Content endpoints
 
 | Endpoint | Format | Purpose |
 | --- | --- | --- |
@@ -40,7 +40,7 @@ Link: </.well-known/api-catalog>; rel="api-catalog"; type="application/linkset+j
 | [/sitemap.xml](/sitemap.xml) | XML | Every canonical URL |
 | [/robots.txt](/robots.txt) | Text | Crawler rules, AI bot rules and Content Signals |
 
-## Agent discovery documents
+### Agent discovery documents
 
 | Document | URL |
 | --- | --- |
@@ -52,7 +52,7 @@ This origin has no OAuth authorization server, no MCP server and no A2A
 agent endpoint, so no OAuth, MCP or A2A discovery documents are published —
 advertising endpoints that do not exist would waste an agent's round trips.
 
-## Content preferences
+### Content preferences
 
 `/robots.txt` declares [Content Signals](https://contentsignals.org/):
 
@@ -63,7 +63,7 @@ Content-Signal: ai-train=no, search=yes, ai-input=yes
 Search and answer products may index and quote this material with
 attribution; training on it is not permitted.
 
-## Authentication
+### Authentication
 
 None is required — see [/auth.md](/auth.md) for credential use and the
 supported (anonymous) access methods.

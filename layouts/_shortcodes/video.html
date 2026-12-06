@@ -1,13 +1,35 @@
 {{- /*
 Renders a video element.
 
-@param {string} [src] The source URL of the image. Can be relative or absolute.
-@param {string} [alt] The alt text for the image. Defaults to the caption if not provided.
+@param {string} src The source URL of the video. Can be relative or absolute.
+@param {string} [controls] Show the native controls. Defaults to "true".
+@param {string} [autoplay] Start playing as soon as it can. Defaults to "false".
+    Autoplay is opt-in because it is disruptive on E Ink screens (continuous
+    full-screen refresh) and for users sensitive to unexpected motion; when it
+    is on, the video is forced to muted, per browser policy.
+@param {string} [loop] Loop the video. Defaults to "false".
+@param {string} [muted] Mute the video. Defaults to "false".
+@param {string} [preload] Preload hint for the media element. Defaults to
+    "metadata" so a video never downloads its full payload on page load.
 
 @returns {template.HTML}
 
-@example {{< video src="https://lowtechguys.com/static/video/screenshot-copy-optimise-paste-in-email.mp4">}}
+@example {{< video src="https://example.com/demo.mp4" >}}
 
-    */}}
-
-    <video src='{{ .Get " src" }}' autoplay muted loop loading="lazy" playsinline>
+*/}}
+{{- $src := .Get "src" -}}
+{{- $autoplay := eq (.Get "autoplay" | default "false") "true" -}}
+<video
+    src="{{ $src }}"
+    {{- if ne (.Get "controls" | default "true") "false" }} controls{{ end }}
+    {{- if $autoplay }} autoplay muted{{ end }}
+    {{- if eq (.Get "muted" | default "false") "true" }} muted{{ end }}
+    {{- if eq (.Get "loop" | default "false") "true" }} loop{{ end }}
+    preload="{{ .Get "preload" | default "metadata" }}"
+    playsinline
+>
+    <p>
+        Your browser cannot play this video.
+        <a href="{{ $src }}">Download the file</a> to watch it instead.
+    </p>
+</video>

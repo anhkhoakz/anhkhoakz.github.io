@@ -10,6 +10,21 @@
 </p>
 {{ end }}
 
+{{- /* Table of contents for long posts. Pure static HTML: no JS, works on
+       every browser, and is hidden by Hugo when a page has no headings.
+       The 500-word threshold keeps short posts uncluttered.
+       Hugo emits its own <nav id="TableOfContents">; that wrapper is
+       rewritten to a <div> so the result is a single labelled landmark. */ -}}
+{{ if gt .WordCount 500 }}
+{{- $toc := .TableOfContents -}}
+{{- $toc = replaceRE `<nav id="TableOfContents">` `<div class="toc-list">` $toc -}}
+{{- $toc = replaceRE `</nav>` `</div>` $toc -}}
+<nav class="post-toc" aria-label="{{ i18n "toc" | default "Contents" }}">
+    <p class="post-toc-title">{{ i18n "toc" | default "Contents" }}</p>
+    {{ $toc | safeHTML }}
+</nav>
+{{ end }}
+
 <article class="{{ if eq .File.BaseFileName "phone-cooler" }}phone-cooler-post{{ end }}"> {{ .Content }} </article>
 
 {{ with .GetTerms "tags" }}

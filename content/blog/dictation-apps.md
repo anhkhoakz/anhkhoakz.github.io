@@ -8,10 +8,6 @@ title = 'Dictation Apps'
 unlisted = false
 +++
 
----
-
-# Dictation Apps
-
 This draft compares dictation tools I have tried and the workflow I prefer.
 
 ## SupperWhisper

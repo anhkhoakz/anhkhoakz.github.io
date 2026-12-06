@@ -13,6 +13,9 @@ hugo_stats.json
 # Temporary lock file while building
 /.hugo_build.lock
 
+# Local test artifacts (Playwright report + screenshots)
+/tests/output/
+
 
 # Local Netlify folder
 .netlify

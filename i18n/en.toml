@@ -12,3 +12,6 @@ other = "Reply to this post by email"
 
 [skip-link]
 other = "Skip to main content"
+
+[toc]
+other = "Contents"
