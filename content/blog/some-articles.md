@@ -15,8 +15,6 @@ tags = [
 title = 'Some Articles'
 +++
 
----
-
 ## Blogs
 
 You Are NOT Dumb, You Just Lack the Prerequisites -

@@ -46,8 +46,6 @@ such as the CUKTECH 65 W or another model that supports USB **Power Delivery**.
 Apply PPF film or use the included metal plate to reduce the risk of scratching
 the phone's back panel.
 
----
-
 ## KIRI TH12
 
 This model balances strong cooling with a flexible mount
@@ -123,8 +121,6 @@ Use a good-quality cable.
 A cable with an integrated power display makes it easier to monitor the power
 delivered to the cooler.
 
----
-
 ## PIVA X30
 
 This is a strong budget pick focused on raw cooling and simple operation.
@@ -177,8 +173,6 @@ The short version is below.
 **Conclusion:** The PIVA X30 is a strong option in the under-400,000 VND price
 range.
 
----
-
 ## PIVA B3
 
 This version adds a clamp and keeps roughly the same performance profile.
@@ -220,8 +214,6 @@ The tradeoffs are straightforward.
 
 **Conclusion:** The PIVA B3 is one of the better-value choices
 for users who want strong performance at a lower price.
-
----
 
 ## KIRI TH16, TH18, TH19, and TH25
 
@@ -293,8 +285,6 @@ The V2 version retains the foundation of the V1 and introduces several changes:
 - **Limitation:** Neither version remembers its previous mode
   after power is disconnected; both return to P3 when reconnected.
 
----
-
 ## K6 AI
 
 This one targets budget buyers who want temperature readouts and AI control.
@@ -351,8 +341,6 @@ The main strengths and tradeoffs are below.
 **Overall assessment:** Suitable for general users, cooling during charging,
 or moderate gaming.
 
----
-
 ## S6
 
 This model emphasizes value, RGB lighting, and a two-in-one mounting design.
@@ -390,8 +378,6 @@ The S6 offers good value in the budget segment because of its:
 - AI mode.
 - Customizable LED lighting.
 - Strong cooling performance for the price.
-
----
 
 ## SL50SE Pro
 
@@ -442,8 +428,6 @@ The short version is below.
 
 - No AI mode, unlike the S6.
 - No airflow shield.
-
----
 
 ## S38 Pro
 
@@ -509,8 +493,6 @@ The main tradeoffs are below.
 **Conclusion:** Suitable
 for basic cooling needs in the approximately 100,000 VND price range.
 
----
-
 ## S10
 
 This is the cheapest rounded model in the roundup,
@@ -575,8 +557,6 @@ The main strengths and use cases are below.
 - Online learning.
 - Reducing excessive phone heat during light workloads.
 
----
-
 ## F49 Pro
 
 This cooler leans toward portability
@@ -628,8 +608,6 @@ The tradeoffs are below.
 
 **Conclusion:** Suitable for users who prioritize design, clamp quality,
 and basic cooling needs.
-
----
 
 ## JS85
 
@@ -689,8 +667,6 @@ The main strengths and tradeoffs are below.
 that can operate without an external power cable
 and who accept the additional weight.
 
----
-
 ## Recommended Chargers
 
 - [CUKTECH 65 W](<>)
@@ -704,8 +680,6 @@ and who accept the additional weight.
 According to the original content,
 Vention chargers cost less than CUKTECH models
 but can still provide sufficient power for many thermoelectric phone coolers.
-
----
 
 ## General Safety Notes
 

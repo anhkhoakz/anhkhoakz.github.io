@@ -63,8 +63,8 @@ when you first run it.
 
 5. Copy the `Root Directory` and exit Firefox.
 
-6. Navigate to your profile directory and delete all contents from the new
-profile:
+6. Navigate to your profile directory
+   and delete all contents from the new profile:
 
     ```sh
     cd /path/to/your/profile && rm -rf *
@@ -134,8 +134,7 @@ Here are some essential extensions I recommend:
 
 1. [uBlock Origin](https://github.com/gorhill/uBlock)
 
-2. [Multi-Account
-Containers](https://github.com/mozilla/multi-account-containers)
+2. [Multi-Account Containers](https://github.com/mozilla/multi-account-containers)
 
 3. [Skip Redirect](https://github.com/sblask/webextension-skip-redirect)
 

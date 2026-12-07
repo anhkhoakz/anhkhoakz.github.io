@@ -38,8 +38,8 @@ there is no way to achieve privacy within this operating system.
   After that, enter this commands: `brew analytics off`
 
 - **AntiMalware**: I recommend you to use
-  [KnockKnock](https://objective-see.org/products/knockknock.html)
-  to scan your MacBook for malware.
+  [KnockKnock](https://objective-see.org/products/knockknock.html) to scan your
+  MacBook for malware.
 
 {{< figure src="/images/blogs/privacy-digital-life/knockknock.webp" alt="KnockKnock prompt" width="1408" height="812" >}}
 
@@ -74,16 +74,16 @@ it will prompt you like this image.
 You can have options to allow or block it.
 Which I think pretty useful for online meeting too.
 
-- **Verify the structure of the system files**: You can use
-  [Onyx](https://www.titanium-software.fr/en/onyx.html)
+- **Verify the structure of the system files**:
+  You can use [Onyx](https://www.titanium-software.fr/en/onyx.html)
 
 ### Windows
 
-- Windows Defender: I recommend you to use Windows Defender which is
-  pre-installed on Windows.
+- Windows Defender: I recommend you to use Windows Defender
+  which is pre-installed on Windows.
 
-- Please don't use [CCleaner](https://www.ccleaner.com/), you can use
-  [BleachBit](https://www.bleachbit.org/) instead.
+- Please don't use [CCleaner](https://www.ccleaner.com/),
+  you can use [BleachBit](https://www.bleachbit.org/) instead.
 
 - Disable Telemetry: You can disable telemetry by using
   [O&O ShutUp10](https://oo-software.com/en/)
@@ -148,11 +148,11 @@ Forks of Chrome:
 ### Extensions
 
 - [uMatrix](https://github.com/gorhill/uMatrix)
-- [uBlock Origin](https://github.com/gorhill/uBlock) (less features than
-  uMatrix but easy to use)
+- [uBlock Origin](https://github.com/gorhill/uBlock)
+  (less features than uMatrix but easy to use)
 - Filter lists:
-  - You need to read each filter list carefully, and you should know what it
-    does.
+  - You need to read each filter list carefully,
+    and you should know what it does.
   - Recommended:
     [DandelionSprout/LegitimateURLShortener](https://raw.githubusercontent.com/DandelionSprout/adfilt/master/LegitimateURLShortener.txt)
 - [Decentraleyes](https://git.synz.io/Synzvato/decentraleyes)

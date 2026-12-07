@@ -7,8 +7,6 @@ tags = ["zsh", "optimization"]
 title = 'ZSH Configurations'
 +++
 
----
-
 ## Framework Selection and Initial Assessment
 
 There are many frameworks for ZSH, and I've tried a few of them.
@@ -353,9 +351,13 @@ All features are **still available**,
 but the startup time is **significantly reduced**.
 
 - first prompt lag is 12.2 times faster.
+
 - first command lag is 1.43 times faster.
+
 - command lag is 16.28 times faster.
+
 - input lag is 1.087 times slower.
+
 - exit time is 1.45 times faster.
 
   My final `.zshrc` file is:

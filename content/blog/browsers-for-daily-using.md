@@ -110,16 +110,16 @@ It looks like Ungoogled Chromium to Google Chrome.
 
 But I have had some bad experiences when using it:
 
-1. It's not able to use 1Password biometrics because it lacks a code signature
-[^2].
-But it can work well with Bitwarden or KeePassXC.
+1. It's not able to use 1Password biometrics
+   because it lacks a code signature [^2].
+   But it can work well with Bitwarden or KeePassXC.
 
    - I have the solution at: Extending support for trusted web browsers [^6].
 
-2. Lacking of auto-update capacities raises a concern about security and
-zero-day vulnerability [^7].
-But it can be fixed by using packet manager or using
-[LibreWolf WinUpdater](https://codeberg.org/ltguillaume/librewolf-winupdater).
+2. Lacking of auto-update capacities raises a concern about security
+   and zero-day vulnerability [^7].
+   But it can be fixed by using packet manager or using
+   [LibreWolf WinUpdater](https://codeberg.org/ltguillaume/librewolf-winupdater).
 
 So if you want a mindless way to use Firefox, don't use 1Password,
 and don't need a built-in updater, LibreWolf will be the best for you.
@@ -204,8 +204,8 @@ and it is included for completeness.
 ## Extensions
 
 - [uBlock Origin](https://addons.mozilla.org/firefox/addon/ublock-origin/)
-(Blocking Mode: Medium; AdGuard URL Tracking Protection;
-[➗ Actually Legitimate URL Shortener Tool](https://raw.githubusercontent.com/DandelionSprout/adfilt/master/LegitimateURLShortener.txt))
+  (Blocking Mode: Medium; AdGuard URL Tracking Protection;
+  [➗ Actually Legitimate URL Shortener Tool](https://raw.githubusercontent.com/DandelionSprout/adfilt/master/LegitimateURLShortener.txt))
 
 - [CanvasBlocker](https://addons.mozilla.org/en-US/firefox/addon/canvasblocker/)
 (If you disable resistfingeprinting)
@@ -244,35 +244,28 @@ and the goal is to find a browser that meets their unique criteria.
 
 [^1]: Comparison of browser engines,
 <https://en.wikipedia.org/w/index.php?title=Comparison_of_browser_engines&oldid=1251699906>
-(last visited Jan.
-11, 2024).
+(last visited Jan. 11, 2024).
 
 [^5]: [meta] Support download token,
 <https://bugzilla.mozilla.org/show_bug.cgi?id=1677497#c0>
-(last visited Jan.
-11, 2024).
+(last visited Jan. 11, 2024).
 
 [^2]: 1Password and the LibreWolf browser,
 <https://1password.community/discussion/comment/633723/#Comment_633723>
-(last visited Jan.
-11, 2024).
+(last visited Jan. 11, 2024).
 
 [^6]: Extending support for trusted web browsers,
 <https://1password.community/discussion/140735/extending-support-for-trusted-web-browsers#latest>
-(last visited Jan.
-11, 2024).
+(last visited Jan. 11, 2024).
 
 [^7]: Zero-day
 vulnerability,<https://en.wikipedia.org/w/index.php?title=Zero-day_vulnerability&lang=en>,
-(last visited Jan.
-11, 2024).
+(last visited Jan. 11, 2024).
 
 [^3]: Web Browser telemetry - 2021 edition, Brave,
 <https://sizeof.cat/post/web-browser-telemetry/#brave>
-(last visited Jan.
-11, 2024).
+(last visited Jan. 11, 2024).
 
 [^4]: Brave's Use of Referral Codes,
 <https://github.com/brave/brave-browser/wiki/Brave%E2%80%99s-Use-of-Referral-Codes>
-(last visited Jan.
-11, 2024).
+(last visited Jan. 11, 2024).

@@ -85,8 +85,7 @@ Email clients will help you:
    Not depending on the provider's JavaScript.
 
 2. The mail client will remain constant.
-   Prevent being served malicious
-JavaScript.
+   Prevent being served malicious JavaScript.
 
 3. POP3 allows you to keep control of your data in your hands.
 
@@ -213,12 +212,11 @@ For more information, you can check out:
 `https://alternativeto.net/software/YOURPRODUCTNAME/?license=opensource`
 
 [^1]: E-mail providers - which one to choose?,
-<https://digdeeper.club/articles/email.xhtml> (last visited Jan.
-13, 2024).
+<https://digdeeper.club/articles/email.xhtml> (last visited Jan. 13, 2024).
 
-[^2]: deCloudflare, <https://0xacab.org/dCF/deCloudflare> (last visited Jan. 13,
+[^2]: deCloudflare, <https://0xacab.org/dCF/deCloudflare> (last visited Jan.
+    13,
 2024).
 
 [^3]: Proprietary Software Is Often Malware,
-<https://www.gnu.org/proprietary/proprietary.html> (last visited Jan.
-13, 2024).
+<https://www.gnu.org/proprietary/proprietary.html> (last visited Jan. 13, 2024).
