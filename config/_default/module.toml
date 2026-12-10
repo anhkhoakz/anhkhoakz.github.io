@@ -1,5 +1,5 @@
 [[imports]]
-path = "github.com/gethugothemes/hugo-modules/llms-txt"
+    path = "github.com/gethugothemes/hugo-modules/llms-txt"
 
 [[imports]]
-path = "github.com/hugomods/pwa"
+    path = "github.com/hugomods/pwa"
